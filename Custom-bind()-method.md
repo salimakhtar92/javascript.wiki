@@ -1,10 +1,10 @@
 First we need to add ```customBind``` method in ```Function.prototype```
 ```
 Function.prototype.customBind = function(thisObject){
-    const firstArg = [...arguments];
+    const firstArg = [...arguments].slice(1);
     const that = this;
     return function() {
-        const arg = [...firstArg.slice(1),...arguments];
+        const arg = [...firstArg,...arguments];
         return that.call(thisObject,...arg) 
     };
 }
